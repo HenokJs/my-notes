@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: #f7f2e6;
+  --panel: #fffaf2;
+  --line: #e8dccf;
+  --ink: #18252f;
+  --muted: #51606c;
+  --accent: #ec6f2d;
+  --accent-soft: #ffe4d2;
+  --sky-soft: #dcecff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-sky-soft: var(--sky-soft);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-display), "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 0% 5%, #fff4e9 0%, transparent 34%),
+    radial-gradient(circle at 88% 0%, #dcecff 0%, transparent 30%),
+    linear-gradient(135deg, #f7f2e6 0%, #f5eddc 45%, #eef4ff 100%);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(236 111 45 / 35%);
+  }
+
+  100% {
+    box-shadow: 0 0 0 12px rgb(236 111 45 / 0%);
+  }
+}
+
+.app-shell {
+  animation: rise-in 520ms ease-out both;
+}
+
+.live-dot {
+  animation: pulse-ring 1.4s ease-out infinite;
 }
